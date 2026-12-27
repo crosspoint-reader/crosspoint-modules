@@ -1,0 +1,20 @@
+{
+  "name": "mpa",
+  "version": "1",
+  "interface": "audio",
+  "codec": "CPM_AUDIO_MP3",
+  "parts": [
+    { "folder": "rbcodec/lib/rbcodec/codecs/libmad",
+      "include": ["rbcodec/lib/rbcodec/codecs/libmad"],
+      "defines": ["CODEC", "NDEBUG", "HAVE_LIMITS_H", "HAVE_ASSERT_H"],
+      "sources": ["bit.c", "frame.c", "huffman.c", "layer12.c", "layer3.c", "stream.c", "synth.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs/libasf",
+      "include": ["rbcodec/lib/rbcodec/codecs/libmad"],
+      "defines": ["CODEC", "NDEBUG", "HAVE_LIMITS_H", "HAVE_ASSERT_H"],
+      "sources": ["asf.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs",
+      "include": ["rbcodec/lib/rbcodec/codecs/libmad"],
+      "defines": ["CODEC", "NDEBUG", "HAVE_LIMITS_H", "HAVE_ASSERT_H"],
+      "sources": ["mpa.c"] }
+  ]
+}

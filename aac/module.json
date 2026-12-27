@@ -1,0 +1,23 @@
+{
+  "name": "aac",
+  "version": "1",
+  "interface": "audio",
+  "codec": "CPM_AUDIO_AAC",
+  "parts": [
+    { "folder": "rbcodec/lib/rbcodec/codecs/libfaad",
+      "include": ["rbcodec/lib/rbcodec/codecs/libfaad"],
+      "defines": ["CODEC"],
+      "sources": ["bits.c", "common.c", "decoder.c", "drc.c", "error.c", "filtbank.c", "huffman.c", "is.c", "mp4.c",
+                  "ms.c", "pns.c", "ps_dec.c", "ps_syntax.c", "pulse.c", "sbr_dct.c", "sbr_dec.c", "sbr_e_nf.c",
+                  "sbr_fbt.c", "sbr_hfadj.c", "sbr_hfgen.c", "sbr_huff.c", "sbr_qmf.c", "sbr_syntax.c",
+                  "sbr_tf_grid.c", "specrec.c", "syntax.c", "tns.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs/libm4a",
+      "include": ["rbcodec/lib/rbcodec/codecs/libfaad"],
+      "defines": ["CODEC"],
+      "sources": ["m4a.c", "demux.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs",
+      "include": ["rbcodec/lib/rbcodec/codecs/libfaad"],
+      "defines": ["CODEC"],
+      "sources": ["aac.c"] }
+  ]
+}

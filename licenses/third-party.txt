@@ -1,0 +1,391 @@
+Third-party code in the modules
+===============================
+
+Distribute LICENSE, this folder and pdf/fonts/OFL.txt with the .cpm files.
+deps.json and rbcodec/PROVENANCE.md have the exact sources.
+
+The code of this repository is under GPL-3.0-or-later (LICENSE). The code below keeps its own license. Each .cpm file
+as a whole is under GPL-3.0-or-later: whoever distributes it must also offer its source code, which is this repository.
+Some code of this repository came from CrossPoint Reader under the MIT license (MIT-CrossPoint.txt).
+
+markdown.cpm: MD4C
+fb2.cpm:      Expat
+pdf.cpm:      PDFio (Apache-2.0, changed by patches/pdfio.patch), zlib, FreeType, stb_image (public domain), and reduced
+              Liberation fonts (SIL Open Font License, pdf/fonts/OFL.txt)
+mobi.cpm:     the HTML entity table in mobi/htmlEntities.cpp, by Chris Greening
+mpa.cpm:      libmad and rbcodec (GPL-2.0-or-later, GPL-2.0.txt)
+aac.cpm:      FAAD2 (GPL-2.0-or-later) and rbcodec. FAAD2 is Copyright (C) 2003-2004 M. Bakker, Ahead Software AG,
+              http://www.nero.com. "Any non-GPL usage of this software or parts of this software is strictly forbidden."
+flac.cpm:     the FLAC decoder of FFmpeg (LGPL-2.1-or-later, LGPL-2.1.txt) and rbcodec
+vorbis.cpm:   Tremor (BSD) and rbcodec
+opus.cpm:     Opus (BSD) and rbcodec
+wav.cpm:      rbcodec
+              rbcodec is the audio library of Rockbox, https://www.rockbox.org, GPL-2.0-or-later. It includes TLSF by
+              Miguel Masmano, Ismael Ripoll and Alfons Crespo (GPL-2.0 or LGPL-2.1, used here under LGPL-2.1, whose section 3
+              permits GPL-3.0).
+all modules:  parts of newlib (newlib.txt) and of libgcc (GPLv3 with gcc-runtime-exception.txt); on the ESP32-S3
+              also longjmp() from ESP-IDF, by Tensilica
+
+Portions of this software are copyright (c) 2024 The FreeType Project (https://freetype.org). All rights reserved.
+FreeType is used under the FreeType License: https://gitlab.freedesktop.org/freetype/freetype/-/blob/master/docs/FTL.TXT
+
+--- PDFio NOTICE ---
+PDFio - PDF Read/Write Library
+
+Copyright © 2021-2026 by Michael R Sweet.
+
+(Optional) Exceptions to the Apache 2.0 License:
+================================================
+
+As an exception, if, as a result of your compiling your source code, portions
+of this Software are embedded into an Object form of such source code, you
+may redistribute such embedded portions in such Object form without complying
+with the conditions of Sections 4(a), 4(b) and 4(d) of the License.
+
+In addition, if you combine or link compiled forms of this Software with
+software that is licensed under the GPLv2 ("Combined Software") and if a
+court of competent jurisdiction determines that the patent provision (Section
+3), the indemnity provision (Section 9) or other Section of the License
+conflicts with the conditions of the GPLv2, you may retroactively and
+prospectively choose to deem waived or otherwise exclude such Section(s) of
+the License, but only in their entirety and only with respect to the Combined
+Software.
+
+--- PDFio: pdfio-sha256.c ---
+Copyright © 2011 IETF Trust and the persons identified as authors of the
+code.  All rights reserved.
+
+Redistribution and use in source and binary forms, with or
+without modification, are permitted provided that the following
+conditions are met:
+
+- Redistributions of source code must retain the above
+  copyright notice, this list of conditions and
+  the following disclaimer.
+
+- Redistributions in binary form must reproduce the above
+  copyright notice, this list of conditions and the following
+  disclaimer in the documentation and/or other materials provided
+  with the distribution.
+
+- Neither the name of Internet Society, IETF or IETF Trust, nor
+  the names of specific contributors, may be used to endorse or
+  promote products derived from this software without specific
+  prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--- PDFio: pdfio-rc4.c ---
+Copyright © 1999 by Carnegie Mellon University, All Rights Reserved
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose and without fee is hereby granted,
+provided that the above copyright notice appear in all copies and that
+both that copyright notice and this permission notice appear in
+supporting documentation, and that the name of Carnegie Mellon
+University not be used in advertising or publicity pertaining to
+distribution of the software without specific, written prior
+permission.
+
+CARNEGIE MELLON UNIVERSITY DISCLAIMS ALL WARRANTIES WITH REGARD TO
+THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS, IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY BE LIABLE FOR
+ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+--- PDFio: pdfio-md5.c ---
+Copyright © 1999 Aladdin Enterprises.  All rights reserved.
+
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+
+L. Peter Deutsch
+ghost@aladdin.com
+
+--- FreeType: fthash.c ---
+Copyright 2000 Computing Research Labs, New Mexico State University
+Copyright 2001-2015
+  Francesco Zappa Nardelli
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+THE COMPUTING RESEARCH LAB OR NEW MEXICO STATE UNIVERSITY BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- MD4C ---
+
+# The MIT License (MIT)
+
+Copyright © 2016-2024 Martin Mitáš
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the “Software”),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+--- zlib ---
+Copyright notice:
+
+ (C) 1995-2026 Jean-loup Gailly and Mark Adler
+
+  This software is provided 'as-is', without any express or implied
+  warranty.  In no event will the authors be held liable for any damages
+  arising from the use of this software.
+
+  Permission is granted to anyone to use this software for any purpose,
+  including commercial applications, and to alter it and redistribute it
+  freely, subject to the following restrictions:
+
+  1. The origin of this software must not be misrepresented; you must not
+     claim that you wrote the original software. If you use this software
+     in a product, an acknowledgment in the product documentation would be
+     appreciated but is not required.
+  2. Altered source versions must be plainly marked as such, and must not be
+     misrepresented as being the original software.
+  3. This notice may not be removed or altered from any source distribution.
+
+  Jean-loup Gailly        Mark Adler
+  jloup@gzip.org          madler@alumni.caltech.edu
+
+--- Expat ---
+Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper
+Copyright (c) 2001-2025 Expat maintainers
+Copyright (c) 1997-2000 Thai Open Source Software Center Ltd
+Copyright (c) 2000      Clark Cooper <coopercc@users.sourceforge.net>
+Copyright (c) 2000-2006 Fred L. Drake, Jr. <fdrake@users.sourceforge.net>
+Copyright (c) 2001-2003 Greg Stein <gstein@users.sourceforge.net>
+Copyright (c) 2002-2016 Karl Waclawek <karl@waclawek.net>
+Copyright (c) 2005-2009 Steven Solie <steven@solie.ca>
+Copyright (c) 2016      Eric Rahm <erahm@mozilla.com>
+Copyright (c) 2016-2026 Sebastian Pipping <sebastian@pipping.org>
+Copyright (c) 2016      Gaurav <g.gupta@samsung.com>
+Copyright (c) 2016      Thomas Beutlich <tc@tbeu.de>
+Copyright (c) 2016      Gustavo Grieco <gustavo.grieco@imag.fr>
+Copyright (c) 2016      Pascal Cuoq <cuoq@trust-in-soft.com>
+Copyright (c) 2016      Ed Schouten <ed@nuxi.nl>
+Copyright (c) 2017-2022 Rhodri James <rhodri@wildebeest.org.uk>
+Copyright (c) 2017      Václav Slavík <vaclav@slavik.io>
+Copyright (c) 2017      Viktor Szakats <commit@vsz.me>
+Copyright (c) 2017      Chanho Park <chanho61.park@samsung.com>
+Copyright (c) 2017      Rolf Eike Beer <eike@sf-mail.de>
+Copyright (c) 2017      Hans Wennborg <hans@chromium.org>
+Copyright (c) 2018      Anton Maklakov <antmak.pub@gmail.com>
+Copyright (c) 2018      Benjamin Peterson <benjamin@python.org>
+Copyright (c) 2018      Marco Maggi <marco.maggi-ipsu@poste.it>
+Copyright (c) 2018      Mariusz Zaborski <oshogbo@vexillium.org>
+Copyright (c) 2019      David Loffredo <loffredo@steptools.com>
+Copyright (c) 2019-2020 Ben Wagner <bungeman@chromium.org>
+Copyright (c) 2019      Vadim Zeitlin <vadim@zeitlins.org>
+Copyright (c) 2021      Donghee Na <donghee.na@python.org>
+Copyright (c) 2022      Samanta Navarro <ferivoz@riseup.net>
+Copyright (c) 2022      Jeffrey Walton <noloader@gmail.com>
+Copyright (c) 2022      Jann Horn <jannh@google.com>
+Copyright (c) 2022      Sean McBride <sean@rogue-research.com>
+Copyright (c) 2023      Owain Davies <owaind@bath.edu>
+Copyright (c) 2023-2024 Sony Corporation / Snild Dolkow <snild@sony.com>
+Copyright (c) 2024-2025 Berkay Eren Ürün <berkay.ueruen@siemens.com>
+Copyright (c) 2023-2024 Hanno Böck <hanno@gentoo.org>
+Copyright (c) 2025-2026 Matthew Fernandez <matthew.fernandez@gmail.com>
+Copyright (c) 2025      Atrem Borovik <polzovatellllk@gmail.com>
+Copyright (c) 2025      Alfonso Gregory <gfunni234@gmail.com>
+Copyright (c) 2026      Rosen Penev <rosenp@gmail.com>
+Copyright (c) 2026      Francesco Bertolaccini
+Copyright (c) 2026      Christian Ng <christianrng@berkeley.edu>
+Copyright (c) 2026      Nick Begg <nick@stunttruck.net>
+Copyright (c) 2026      Kartik Kenchi <netliomax25@gmail.com>
+Copyright (c) 2026      Haris Hussain <hextheshadow0x@gmail.com>
+Copyright (c) 2026      Evgeny Kotkov <kotkov@apache.org>
+Copyright (c) 2026      Darren Carreras <carrerasdarren@gmail.com>
+Copyright (c) 2026      Alberto Maschietto <albertomaschietto9@gmail.com>
+Copyright (c) 2026      Zeyou Liu <zeyouliu@tencent.com>
+Copyright (c) 2026      Stan Ulbrych <stan@python.org>
+Copyright (c) 2026      Braian Plaku <braianplaku@gmail.com>
+Copyright (c) 2026      Filippo Tedeschi <filippotedeschi98@gmail.com>
+Copyright (c) 2026      Junki Lee <junkilee80@gmail.com>
+Copyright (c) 2026      Shani Yosef <shani.yosef@echo.ai>
+Copyright (c) 2026      Pu Cheng <geekshampoo@qq.com>
+Copyright (c) 2016      Don Lewis <truckman@apache.org>
+Copyright (c) 2017      Alexander Bluhm <alexander.bluhm@gmx.net>
+Copyright (c) 2017      Benbuck Nason <bnason@netflix.com>
+Copyright (c) 2017      José Gutiérrez de la Concha <jose@zeroc.com>
+Copyright (c) 2022      Martin Ettl <ettl.martin78@googlemail.com>
+Copyright (c) 2026      Afonso Januário <afonso-januario@hotmail.com>
+Copyright (c) 2020      Boris Kolpackov <boris@codesynthesis.com>
+Copyright (c) 2016      Cristian Rodríguez <crrodriguez@opensuse.org>
+Copyright (c) 2022      Thijs Schreijer <thijs@thijsschreijer.nl>
+Copyright (c) 2024      Taichi Haradaguchi <20001722@ymail.ne.jp>
+Copyright (c) 2026      Xisco Fauli <xiscofauli@libreoffice.org>
+Copyright (c) 2018      Yury Gribov <tetra2005@gmail.com>
+Copyright (c) 2026      Matthew Wozniczka <mattheww@simba.com>
+Copyright (c) 2026      Florian Schmaus <florian.schmaus@codasip.com>
+Copyright (c) 2026      Brooks Davis <brooks@one-eyed-alien.net>
+Copyright (c) 2023      Orgad Shaneh <orgad.shaneh@audiocodes.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- mobi/htmlEntities.cpp ---
+Copyright (c) 2021 Chris Greening
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- longjmp() for the ESP32-S3 ---
+Copyright (c) 2001-2006 by Tensilica Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--- Tremor ---
+Copyright (c) 2002, Xiph.org Foundation
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+- Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+
+- Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+
+- Neither the name of the Xiph.org Foundation nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--- Opus ---
+Copyright (c) 2010 Xiph.Org Foundation, Skype Limited
+   Written by Jean-Marc Valin and Koen Vos 
+
+   Redistribution and use in source and binary forms, with or without
+   modification, are permitted provided that the following conditions
+   are met:
+
+   - Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+   - Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+   ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+   LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+   A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+   OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+   EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+   PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+   LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+   NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+   SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

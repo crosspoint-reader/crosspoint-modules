@@ -1,0 +1,147 @@
+name: Modules
+
+# Tests and builds every change. Attaches the modules to a release after it is published.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Host tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Cache third-party sources
+        uses: actions/cache@v4
+        with:
+          path: build/deps
+          key: deps-host-${{ hashFiles('deps.json', 'patches/**') }}
+
+      # The audio tests make their files with it.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
+
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The compilers of the firmware for each chip, from github.com/espressif/crosstool-NG.
+        include:
+          - target: esp32s3
+            release: esp-14.2.0_20260121
+            compiler: xtensa-esp-elf
+            sha256: da31f36d79d4e99f24e55a90a71e65d5694714f16199960bf7885724b706a48c
+          - target: esp32s31
+            release: esp-15.2.0_20251204
+            compiler: riscv32-esp-elf
+            sha256: ace5aae6afe98f754947be043d40173e2e22ace57754b11a394b7238eefa01cf
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Cache third-party sources
+        uses: actions/cache@v4
+        with:
+          path: build/deps
+          key: deps-${{ matrix.target }}-${{ hashFiles('deps.json', 'patches/**') }}
+
+      - name: Install compiler
+        env:
+          RELEASE: ${{ matrix.release }}
+          COMPILER: ${{ matrix.compiler }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/compiler.tar.xz"
+          file="$COMPILER-${RELEASE#esp-}-x86_64-linux-gnu.tar.xz"
+          curl -sSLf --retry 3 -o "$archive" \
+            "https://github.com/espressif/crosstool-NG/releases/download/$RELEASE/$file"
+          echo "$SHA256  $archive" | sha256sum -c -
+          # The modules use newlib, not picolibc.
+          tar -xf "$archive" -C "$RUNNER_TEMP" --exclude='*/picolibc'
+          rm "$archive"
+          echo "CPM_TOOLCHAIN=$RUNNER_TEMP/$COMPILER/bin" >> "$GITHUB_ENV"
+
+      - name: Build modules
+        env:
+          TARGET: ${{ matrix.target }}
+        run: ./build.py --target "$TARGET"
+
+      - name: Package modules
+        id: package
+        env:
+          TARGET: ${{ matrix.target }}
+          # Empty unless a release started this run.
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          name="crosspoint-modules-${version:-${GITHUB_SHA::7}}-$TARGET"
+          mkdir -p package/modules/licenses
+          cp "build/$TARGET"/*.cpm package/modules/
+          cp LICENSE licenses/*.txt package/modules/licenses/
+          cp pdf/fonts/OFL.txt package/modules/licenses/fonts-OFL.txt
+          for module in */module.json; do
+            test -s "package/modules/${module%/*}.cpm"
+          done
+          (cd package && zip -qr "../$name.zip" modules)
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: ${{ steps.package.outputs.name }}.zip
+          if-no-files-found: error
+
+  publish:
+    name: Attach to release
+    if: github.event_name == 'release'
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: crosspoint-modules-*
+          merge-multiple: true
+
+      - name: Attach packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          cd dist
+          version="${RELEASE_TAG#v}"
+          for target in esp32s3 esp32s31; do
+            test -s "crosspoint-modules-$version-$target.zip"
+          done
+          sha256sum -- *.zip > SHA256SUMS
+          gh release upload "$RELEASE_TAG" ./*.zip SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber

@@ -1,0 +1,14 @@
+{
+  "name": "flac",
+  "version": "1",
+  "interface": "audio",
+  "codec": "CPM_AUDIO_FLAC",
+  "parts": [
+    { "folder": "rbcodec/lib/rbcodec/codecs/libffmpegFLAC",
+      "defines": ["CODEC"],
+      "sources": ["decoder.c", "shndec.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs",
+      "defines": ["CODEC"],
+      "sources": ["flac.c"] }
+  ]
+}

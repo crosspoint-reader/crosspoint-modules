@@ -1,0 +1,5 @@
+{
+  "name": "mobi",
+  "version": "1",
+  "sources": ["Mobi.cpp", "MobiFile.cpp", "MobiIndex.cpp", "Html.cpp", "htmlEntities.cpp"]
+}

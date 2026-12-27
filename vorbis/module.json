@@ -1,0 +1,16 @@
+{
+  "name": "vorbis",
+  "version": "1",
+  "interface": "audio",
+  "codec": "CPM_AUDIO_VORBIS",
+  "parts": [
+    { "folder": "rbcodec/lib/rbcodec/codecs/libtremor",
+      "defines": ["CODEC"],
+      "sources": ["bitwise.c", "block.c", "codebook.c", "floor0.c", "floor1.c", "framing.c", "info.c", "mapping0.c",
+                  "registry.c", "res012.c", "sharedbook.c", "synthesis.c", "vorbisfile.c", "window.c", "ctype.c",
+                  "oggmalloc.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs",
+      "defines": ["CODEC"],
+      "sources": ["vorbis.c"] }
+  ]
+}

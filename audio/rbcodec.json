@@ -1,0 +1,29 @@
+{
+  "include": ["audio/platform", "audio/platform/stubs", "rbcodec/lib/rbcodec", "rbcodec/lib/rbcodec/codecs",
+              "rbcodec/lib/rbcodec/codecs/lib", "rbcodec/lib/rbcodec/dsp", "rbcodec/lib/rbcodec/metadata",
+              "rbcodec/firmware/include", "rbcodec/firmware/export", "rbcodec/apps", "rbcodec/lib/fixedpoint",
+              "rbcodec/lib/tlsf/src"],
+  "defines": ["ROCKBOX", "HAVE_CONFIG_H"],
+  "parts": [
+    { "folder": "rbcodec/lib/rbcodec/metadata",
+      "force_include": "audio/Vfs.h",
+      "sources": ["metadata.c", "id3tags.c", "mp3.c", "mp3data.c", "replaygain.c", "metadata_common.c", "a52.c",
+                  "adx.c", "aiff.c", "ape.c", "asap.c", "asf.c", "au.c", "ay.c", "flac.c", "gbs.c", "hes.c", "kss.c",
+                  "mod.c", "monkeys.c", "mp4.c", "mpc.c", "nsf.c", "ogg.c", "oma.c", "rm.c", "sgc.c", "sid.c",
+                  "smaf.c", "spc.c", "tta.c", "vgm.c", "vorbis.c", "vox.c", "wave.c", "wavpack.c", "aac.c", "dsd.c"] },
+    { "folder": "rbcodec/lib/rbcodec/dsp",
+      "sources": ["channel_mode.c", "compressor.c", "crossfeed.c", "dsp_core.c", "pbe.c", "afr.c", "surround.c",
+                  "dsp_filter.c", "dsp_misc.c", "dsp_sample_io.c", "dsp_sample_input.c", "dsp_sample_output.c",
+                  "eq.c", "resample.c", "pga.c", "tdspeed.c", "tone_controls.c"] },
+    { "folder": "rbcodec/firmware",
+      "sources": ["common/strmemccpy.c", "common/strlcpy.c", "common/unicode.c", "common/pathfuncs.c",
+                  "common/crc32.c", "buflib_mempool.c", "core_alloc.c"] },
+    { "folder": "rbcodec/lib",
+      "sources": ["fixedpoint/fixedpoint.c", "tlsf/src/tlsf.c"] },
+    { "folder": "audio/platform",
+      "sources": ["apps_glue.c"] },
+    { "folder": "rbcodec/lib/rbcodec/codecs/lib",
+      "defines": ["CODEC"],
+      "sources": ["codeclib.c", "ffmpeg_bitstream.c", "mdct_lookup.c", "fft-ffmpeg.c", "mdct.c"] }
+  ]
+}
